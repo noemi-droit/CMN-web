@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CMN — Regenerative Culture & Agroforestry</title>
+  <meta name="description" content="CMN — Propagating regenerative culture through education, research, test sites, policy and grassroots action across Ireland.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --emerald: #1F5B3D;
+      --offwhite: #F2EDE4;
+      --muted: #556064;
+      --white: #ffffff;
+      --radius: 12px;
+      --max-width: 1100px;
+      --content-gap: 20px;
+    }
+    /* Reset & base */
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: var(--offwhite);
+      color: #102220;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom: 60px;
+    }
+    a{color:var(--emerald); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* Layout container */
+    .site{
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    /* Header / Nav */
+    header.site-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom: 22px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand .logo{
+      width:56px;
+      height:56px;
+      background:var(--emerald);
+      color:var(--white);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: "Montserrat", sans-serif;
+      font-weight:700;
+      font-size:18px;
+      border-radius:10px;
+      letter-spacing: 1px;
+    }
+    .brand h1{
+      margin:0;
+      font-family:"Montserrat",sans-serif;
+      font-size:18px;
+      color:var(--emerald);
+    }
+    nav.primary{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    nav.primary a{
+      padding:8px 10px;
+      border-radius:8px;
+      font-weight:600;
+      font-size:14px;
+      color:#123;
+    }
+    nav.primary a.primary-cta{
+      background:var(--emerald);
+      color:var(--white);
+    }
+
+    /* Mobile menu toggle */
+    .mobile-toggle{
+      display:none;
+      background:transparent;
+      border:2px solid var(--emerald);
+      padding:8px;
+      border-radius:8px;
+      color:var(--emerald);
+      font-weight:600;
+    }
+
+    /* Hero */
+    .hero{
+      background: linear-gradient(180deg, rgba(31,91,61,0.04), rgba(31,91,61,0.02));
+      border-radius:16px;
+      padding:28px;
+      display:grid;
+      gap:18px;
+      grid-template-columns: 1fr;
+      align-items:center;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 18px rgba(31,91,61,0.06);
+    }
+    .hero .eyebrow{
+      font-size:13px;
+      font-weight:700;
+      color:var(--emerald);
+      font-family: "Montserrat", sans-serif;
+    }
+    .hero h2{
+      margin:0;
+      font-size:28px;
+      font-family: "Montserrat", sans-serif;
+      color: #083428;
+    }
+    .hero p{margin:0; color:var(--muted)}
+    .hero .cta-row{display:flex; gap:10px; margin-top:8px}
+    .btn{
+      background:var(--emerald);
+      color:var(--white);
+      border:0;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      font-family:"Poppins",sans-serif;
+    }
+    .btn.secondary{
+      background:transparent;
+      border:2px solid var(--emerald);
+      color:var(--emerald);
+    }
+
+    /* Sections */
+    section{
+      margin-bottom: 30px;
+      background: transparent;
+    }
+    .section-inner{
+      background: #fff;
+      padding:18px;
+      border-radius:12px;
+      box-shadow: 0 6px 14px rgba(16,34,34,0.03);
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+    .section-head{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .section-head h3{
+      margin:0;
+      font-size:18px;
+      font-family:"Montserrat",sans-serif;
+      color:var(--emerald);
+    }
+    .section-head p{margin:0; color:var(--muted)}
+
+    /* Two column layout helper */
+    .cols{
+      display:grid;
+      gap:16px;
+      grid-template-columns: 1fr;
+    }
+    @media(min-width:900px){
+      .cols{grid-template-columns: 1fr 380px;}
+      nav.primary{display:flex}
+      .mobile-toggle{display:none}
+    }
+    @media(max-width:899px){
+      nav.primary{display:none}
+      .mobile-toggle{display:inline-block}
+    }
+
+    /* Lists and cards */
+    .card{
+      background: linear-gradient(180deg, rgba(242,237,228,0.6), rgba(255,255,255,0));
+      padding:14px;
+      border-radius:10px;
+      border:1px solid rgba(31,91,61,0.06);
+    }
+    ul.clean{ padding-left:18px; color:#243; }
+    ul.clean li{ margin-bottom:8px; }
+
+    /* Projects grid */
+    .projects-grid{
+      display:grid;
+      gap:12px;
+      grid-template-columns: 1fr;
+    }
+    @media(min-width:700px){
+      .projects-grid{grid-template-columns: 1fr 1fr;}
+    }
+    .project-card{
+      padding:14px;
+      border-radius:10px;
+      background: #fff;
+      border:1px solid rgba(0,0,0,0.04);
+    }
+    .meta{font-size:13px;color:var(--muted); margin-bottom:8px}
+
+    /* Contact / get involved form */
+    form.simple-form{
+      display:grid;
+      gap:10px;
+    }
+    input[type="text"], input[type="email"], textarea, select{
+      padding:10px;
+      border-radius:8px;
+      border:1px solid rgba(0,0,0,0.08);
+      font-size:14px;
+      font-family:inherit;
+    }
+    textarea{min-height:120px; resize:vertical}
+
+    /* Footer */
+    footer.site-footer{
+      margin-top:24px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* Accessibility focus */
+    :focus{outline: 3px solid rgba(31,91,61,0.16); outline-offset:2px}
+
+  </style>
+</head>
+<body>
+  <div class="site" id="top">
+    <!-- Header -->
+    <header class="site-header" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">CMN</div>
+        <div>
+          <h1>CMN</h1>
+          <div style="font-size:12px;color:var(--muted)">Regenerative Culture — Ireland</div>
+        </div>
+      </div>
+
+      <nav role="navigation" class="primary" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#mission">Our Mission</a>
+        <a href="#fields">Fields</a>
+        <a href="#projects">Projects</a>
+        <a href="#get-involved" class="primary-cta">Get Involved</a>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </header>
+
+    <!-- Mobile nav (hidden on wide screens) -->
+    <div id="mobileNav" style="display:none; margin-bottom:18px;">
+      <nav aria-label="Mobile navigation">
+        <a href="#home" style="display:block; padding:10px 12px; border-radius:8px; background:#fff; margin-bottom:6px;">Home</a>
+        <a href="#about" style="display:block; padding:10px 12px; border-radius:8px; background:#fff; margin-bottom:6px;">About</a>
+        <a href="#mission" style="display:block; padding:10px 12px; border-radius:8px; background:#fff; margin-bottom:6px;">Our Mission</a>
+        <a href="#fields" style="display:block; padding:10px 12px; border-radius:8px; background:#fff; margin-bottom:6px;">Fields</a>
+        <a href="#projects" style="display:block; padding:10px 12px; border-radius:8px; background:#fff; margin-bottom:6px;">Projects</a>
+        <a href="#get-involved" style="display:block; padding:10px 12px; border-radius:8px; background:#fff;">Get Involved</a>
+      </nav>
+    </div>
+
+    <!-- HERO / Home -->
+    <section id="home" class="hero" aria-labelledby="homeTitle">
+      <div>
+        <div class="eyebrow">Growing resilience across Ireland</div>
+        <h2 id="homeTitle">Cultivating Regenerative Culture — One Site, One Community, One Tree at a Time</h2>
+        <p>CMN promotes practical, research-driven agroforestry and regenerative practice: education, test sites, policy guidance and grassroots action to restore Ireland’s plant heritage and build resilient communities.</p>
+
+        <div class="cta-row" style="margin-top:12px">
+          <a class="btn" href="#projects">Explore Projects</a>
+          <a class="btn secondary" href="#get-involved">Get Involved</a>
+        </div>
+      </div>
+      <!-- quick facts card -->
+      <aside class="card" aria-hidden="false" style="margin-top:12px">
+        <strong style="display:block; margin-bottom:8px">Quick actions</strong>
+        <ul class="clean" style="margin:0">
+          <li><a href="#projects">View test sites & Erasmus+</a></li>
+          <li><a href="#fields">Learn about regenerative culture</a></li>
+          <li><a href="#get-involved">Donate or partner with us</a></li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <h3 id="aboutTitle">About Us</h3>
+            <p>CMN is a community-led initiative restoring ecological health and strengthening relationships between people and place across Ireland.</p>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div>
+            <p>We bring together educators, land stewards, researchers, herbalists and craftspeople to co-create practical projects, learning opportunities and resilient local economies anchored in nature.</p>
+            <p>Our approach blends hands-on practice with research and policy engagement so that small-scale action informs systemic change.</p>
+          </div>
+
+          <div>
+            <div class="card">
+              <strong>Core pillars</strong>
+              <ul class="clean" style="margin-top:8px">
+                <li>Education & skills-sharing</li>
+                <li>Research & test sites</li>
+                <li>Community governance & resilience</li>
+                <li>Policy & advocacy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Mission -->
+    <section id="mission" aria-labelledby="missionTitle">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <h3 id="missionTitle">Our Mission</h3>
+            <p>To propagate regenerative culture through education, research and development, test sites, policy recommendations and grassroots activism.</p>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div>
+            <p>We support a transition to land-use and social systems that restore soils, increase biodiversity, and strengthen local communities. Our mission focuses on:</p>
+            <ul class="clean">
+              <li><strong>Education:</strong> practical trainings, curricula and open resources</li>
+              <li><strong>Research & Development:</strong> field trials and documentation of best practices</li>
+              <li><strong>Test Sites:</strong> living laboratories for agroforestry and regenerative methods</li>
+              <li><strong>Policy Recommendations:</strong> evidence-based proposals for sustainable land use</li>
+              <li><strong>Grassroots Activism:</strong> community organising and place-based action</li>
+            </ul>
+          </div>
+
+          <aside class="card">
+            <strong>Mission in one line</strong>
+            <p style="margin:8px 0 0 0">Propagate regenerative culture across Ireland by connecting people, practice and policy.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fields of Activity -->
+    <section id="fields" aria-labelledby="fieldsTitle">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <h3 id="fieldsTitle">Our Fields of Activity — What is Regenerative Culture?</h3>
+            <p>A holistic approach that restores ecosystems, strengthens communities and nurtures long-term resilience.</p>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div>
+            <h4 style="margin-top:0; color:var(--emerald); font-family:'Montserrat',sans-serif">Regenerative Agriculture</h4>
+            <p>Practices that build soil health and biodiversity: agroforestry, silvopasture, alley cropping and permaculture-inspired design.</p>
+
+            <h4 style="color:var(--emerald); font-family:'Montserrat',sans-serif">Natural Building</h4>
+            <p>Low-impact building techniques using natural materials (cob, straw-bale, timber) to create healthy, energy-efficient spaces.</p>
+
+            <h4 style="color:var(--emerald); font-family:'Montserrat',sans-serif">Community</h4>
+            <p>Shared governance, non-violent communication (NVC) and participatory decision-making to foster resilient, inclusive communities.</p>
+
+            <h4 style="color:var(--emerald); font-family:'Montserrat',sans-serif">Herbalism</h4>
+            <p>Careful study and sustainable use of native plants for medicine, education and cultural heritage.</p>
+
+            <h4 style="color:var(--emerald); font-family:'Montserrat',sans-serif">Craft</h4>
+            <p>Traditional and nature-based crafts that reconnect people to materials and local economies (woodwork, natural dyes, fibre arts).</p>
+          </div>
+
+          <aside class="card">
+            <strong>Why it matters</strong>
+            <p style="margin-top:8px">Regenerative culture integrates ecological health with social well-being, creating landscapes and communities that can adapt and thrive in a changing climate.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projectsTitle">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <h3 id="projectsTitle">Projects</h3>
+            <p>Practical projects that combine research, learning and on-the-ground regeneration.</p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" aria-labelledby="p1">
+            <h4 id="p1" style="margin-top:0; color:var(--emerald); font-family:'Montserrat',sans-serif">Erasmus+ Initiatives</h4>
+            <div class="meta">International partnership • Education • Mobility</div>
+            <p>We collaborate with European partners to co-develop training programs, exchange best practices, and run mobility placements for educators and learners focused on regenerative culture and agroforestry.</p>
+            <ul class="clean">
+              <li>Curriculum & toolkit development</li>
+              <li>Training exchanges and transnational events</li>
+              <li>Open educational resources for communities and schools</li>
+            </ul>
+            <div style="margin-top:10px">
+              <a class="btn" href="#get-involved">Partner with us</a>
+            </div>
+          </article>
+
+          <article class="project-card" aria-labelledby="p2">
+            <h4 id="p2" style="margin-top:0; color:var(--emerald); font-family:'Montserrat',sans-serif">Agroforestry Test Sites</h4>
+            <div class="meta">Living labs • R&D • Demonstration</div>
+            <p>Our agroforestry sites are working landscapes where we test species mixes, planting densities and management strategies to restore soil and biodiversity while supporting productive land use.</p>
+            <ul class="clean">
+              <li>Silvopasture & alley cropping trials</li>
+              <li>Soil and biodiversity monitoring</li>
+              <li>Workshops, farm visits and citizen science</li>
+            </ul>
+            <div style="margin-top:10px">
+              <a class="btn" href="#get-involved">Request a visit</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- optional gallery / map placeholder -->
+        <div style="margin-top:14px; display:grid; gap:12px; grid-template-columns:1fr;">
+          <div class="card">
+            <strong>Site gallery & map</strong>
+            <p style="margin:8px 0 12px 0; color:var(--muted)">Replace the placeholders below with photos and a map embed (iframe) for your test sites.</p>
+            <div style="display:grid; gap:10px; grid-template-columns: 1fr 1fr;">
+              <div style="height:120px; border-radius:8px; border:1px dashed rgba(31,91,61,0.06); display:flex; align-items:center; justify-content:center; color:var(--muted)">Photo 1</div>
+              <div style="height:120px; border-radius:8px; border:1px dashed rgba(31,91,61,0.06); display:flex; align-items:center; justify-content:center; color:var(--muted)">Map / Embed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Involved -->
+    <section id="get-involved" aria-labelledby="getInvolvedTitle">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <h3 id="getInvolvedTitle">Get Involved</h3>
+            <p>Donate, collaborate, host a site or co-create educational content — many ways to help grow regenerative culture.</p>
+          </div>
+        </div>
+
+        <div class="cols">
+          <div>
+            <h4 style="margin-top:0; color:var(--emerald); font-family:'Montserrat',sans-serif">Ways to support</h4>
+            <ul class="clean">
+              <li><strong>Donate:</strong> fund tools, training and site development</li>
+              <li><strong>Host a site:</strong> provide land for a test plot or demonstration</li>
+              <li><strong>Partner:</strong> researchers, schools, NGOs and community groups</li>
+              <li><strong>Create content:</strong> workshops, course modules and videos</li>
+              <li><strong>Collaborate:</strong> write grants and co-design projects</li>
+            </ul>
+
+            <h4 style="color:var(--emerald); font-family:'Montserrat',sans-serif">Examples of collaboration</h4>
+            <p>Co-design an agroforestry experiment; host a traineeship; produce a short course for schools; write a joint Erasmus+ proposal.</p>
+          </div>
+
+          <aside class="card">
+            <strong>Contact & Support</strong>
+            <form class="simple-form" action="#" method="post" aria-label="Get involved form">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+              <label for="interest">I'm interested in</label>
+              <select id="interest" name="interest">
+                <option>Donate</option>
+                <option>Host a site</option>
+                <option>Partner / collaborate</option>
+                <option>Create educational content</option>
+                <option>Volunteer</option>
+              </select>
+
+              <label for="message">Message (short)</label>
+              <textarea id="message" name="message" placeholder="Tell us a bit about how you'd like to help"></textarea>
+
+              <div style="display:flex; gap:10px; margin-top:6px">
+                <button class="btn" type="submit">Send message</button>
+                <a class="btn secondary" href="#donate" role="button">Donate</a>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Small donate anchor placeholder -->
+    <section id="donate" aria-hidden="true" style="margin-top:14px">
+      <div class="section-inner">
+        <strong>Donate</strong>
+        <p style="margin:8px 0 0 0; color:var(--muted)">Replace this section with your payment gateway, donation tiers or crowdfunding embed.</p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div style="max-width:900px; margin:0 auto;">
+        <p style="margin:8px 0 4px 0">© <span id="year"></span> CMN — All rights reserved.</p>
+        <p style="margin:0; font-size:13px; color:var(--muted)">Built for regenerative culture — connect with us at <a href="mailto:info@example.org">info@example.org</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent =
